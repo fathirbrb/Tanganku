@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Sign Document - Tanganku{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card app-card">
+            <div class="card-body p-4">
+                <h1 class="h4 mb-1">Sign Document</h1>
+                <p class="text-muted mb-4">Upload PDF, pilih Digital ID approved, lalu masukkan passphrase.</p>
+                {% if not approved_ids %}
+                <div class="alert alert-warning">Belum ada Digital ID approved. Ajukan atau tunggu approval admin.</div>
+                {% endif %}
+                <form method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label">Dokumen PDF</label>
+                        <input type="file" name="pdf_file" class="form-control" accept="application/pdf" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Nama Penandatangan</label>
+                        <input type="text" name="signer_name" class="form-control" value="{{ session.get('nama') }}"
+                            required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Gambar Tanda Tangan (opsional)</label>
+                        <input type="file" name="signature_image" class="form-control" accept=".png,.jpg,.jpeg">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Digital ID</label>
+                        <select name="id_request" class="form-select" required>
+                            {% for item in approved_ids %}
+                            <option value="{{ item.id_request }}">{{ item.role_digital_id }} - approved at {{
+                                item.approved_at }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label">Passphrase Digital ID</label>
+                        <input type="password" name="passphrase" class="form-control" required>
+                    </div>
+                    <button class="btn btn-primary" {% if not approved_ids %}disabled{% endif %}>Sign PDF</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

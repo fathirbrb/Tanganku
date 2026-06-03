@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Request Digital ID - Tanganku{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card app-card">
+            <div class="card-body p-4">
+                <h1 class="h4 mb-1">Request Digital ID</h1>
+                <p class="text-muted mb-4">Passphrase ini akan dipakai untuk membuat dan memakai file .p12.</p>
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Role Digital ID</label>
+                        <select name="role_digital_id" class="form-select" required>
+                            <option value="Mahasiswa">Mahasiswa</option>
+                            <option value="Dosen">Dosen</option>
+                            <option value="Staff">Staff</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Passphrase</label>
+                        <input type="password" name="passphrase" class="form-control" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label">Konfirmasi Passphrase</label>
+                        <input type="password" name="confirm_passphrase" class="form-control" required>
+                    </div>
+                    <button class="btn btn-primary">Kirim Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

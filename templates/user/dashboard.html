@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Dashboard User - Tanganku{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div>
+        <p class="text-muted small mb-1">User dashboard</p>
+        <h1 class="h3 mb-0">Halo, {{ session.get('nama') }}</h1>
+    </div>
+    <a href="{{ url_for('download_ca') }}" class="btn btn-outline-primary btn-sm">Download CA Certificate</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="metric-card">
+            <span>Status Digital ID Terakhir</span>
+            <strong>{{ latest_request.status|title if latest_request else 'Belum Ada' }}</strong>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="metric-card">
+            <span>Total Dokumen</span>
+            <strong>{{ total_docs }}</strong>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    {% set menus = [
+    ('Request Digital ID', 'Ajukan sertifikat digital baru.', 'request_digital_id'),
+    ('Status Digital ID', 'Lihat status dan download file .p12.', 'status_digital_id'),
+    ('Sign Document', 'Upload PDF dan tanda tangani dokumen.', 'sign_document'),
+    ('History', 'Lihat riwayat dokumen signed.', 'history'),
+    ('Verify Document', 'Cek hash dan signature PDF.', 'verify_document')
+    ] %}
+    {% for title, desc, endpoint in menus %}
+    <div class="col-md-6 col-lg-4">
+        <a class="menu-card" href="{{ url_for(endpoint) }}">
+            <span>{{ title }}</span>
+            <small>{{ desc }}</small>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

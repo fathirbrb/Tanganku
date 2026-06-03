@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Verify Document - Tanganku{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card app-card">
+            <div class="card-body p-4">
+                <h1 class="h4 mb-1">Verify Document</h1>
+                <p class="text-muted mb-4">Upload PDF untuk mencocokkan hash dan mendeteksi signature.</p>
+                <form method="post" enctype="multipart/form-data">
+                    <div class="mb-4">
+                        <label class="form-label">Dokumen PDF</label>
+                        <input type="file" name="pdf_file" class="form-control" accept="application/pdf" required>
+                    </div>
+                    <button class="btn btn-primary">Verify</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-7">
+        {% if result %}
+        <div class="card app-card">
+            <div class="card-body p-4">
+                <h2 class="h5 mb-3">Hasil Verifikasi</h2>
+                <div class="result-box {{ 'valid' if result.valid else 'invalid' }}">
+                    <strong>{{ 'Dokumen valid' if result.valid else 'Dokumen tidak valid' }}</strong>
+                    <span>{{ 'Hash ditemukan di database.' if result.valid else 'Hash tidak cocok dengan riwayat
+                        dokumen.' }}</span>
+                </div>
+                <dl class="row mt-4 mb-0">
+                    <dt class="col-sm-4">Hash</dt>
+                    <dd class="col-sm-8"><code>{{ result.hash }}</code></dd>
+                    <dt class="col-sm-4">Signature</dt>
+                    <dd class="col-sm-8">{{ 'Signature detected' if result.signature else 'Signature not detected' }}
+                    </dd>
+                    {% if result.document %}
+                    <dt class="col-sm-4">Penandatangan</dt>
+                    <dd class="col-sm-8">{{ result.document.signer_name }}</dd>
+                    {% endif %}
+                </dl>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

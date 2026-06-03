@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Tanganku{% endblock %}
+{% block content %}
+<section class="landing-shell">
+    <div class="landing-backdrop">
+        <img src="{{ url_for('static', filename='img/tanganku-landing-bg.png') }}"
+            alt="Ilustrasi suasana tenang Tanganku" class="landing-bg-image">
+        <div class="landing-overlay">
+            <div class="landing-copy">
+                <span class="landing-kicker">Tanganku digital workspace</span>
+                <h1 class="landing-title">Tanda tangan digital yang terasa lebih tenang, simpel, dan enak dipakai.</h1>
+                <p class="landing-subtitle">
+                    Tanganku membantu user mengurus Digital ID, menandatangani PDF, melihat riwayat dokumen,
+                    dan memverifikasi file dalam satu alur yang rapi.
+                </p>
+                <div class="landing-actions">
+                    <a href="{{ url_for('login') }}" class="btn btn-primary btn-pill">Masuk Sekarang</a>
+                    <a href="{{ url_for('register') }}" class="btn btn-outline-primary btn-pill">Daftar User</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

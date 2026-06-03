@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}History - Tanganku{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div>
+        <p class="text-muted small mb-1">Documents</p>
+        <h1 class="h3 mb-0">Riwayat Dokumen</h1>
+    </div>
+    <a href="{{ url_for('sign_document') }}" class="btn btn-primary btn-sm">Sign PDF</a>
+</div>
+
+<div class="card app-card">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>File</th>
+                    <th>Penandatangan</th>
+                    <th>Hash</th>
+                    <th>Status</th>
+                    <th>Tanggal</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for doc in docs %}
+                <tr>
+                    <td>{{ doc.original_filename }}</td>
+                    <td>{{ doc.signer_name }}</td>
+                    <td><code>{{ doc.document_hash[:18] }}...</code></td>
+                    <td><span class="badge status-approved">{{ doc.status }}</span></td>
+                    <td>{{ doc.created_at }}</td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-primary"
+                            href="{{ url_for('download_signed', document_id=doc.id_document) }}">Download</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-4">Belum ada dokumen.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

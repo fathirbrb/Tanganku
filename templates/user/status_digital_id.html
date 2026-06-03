@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Status Digital ID - Tanganku{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div>
+        <p class="text-muted small mb-1">Digital ID</p>
+        <h1 class="h3 mb-0">Status Request</h1>
+    </div>
+    <a href="{{ url_for('request_digital_id') }}" class="btn btn-primary btn-sm">Request Baru</a>
+</div>
+
+<div class="card app-card">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Dibuat</th>
+                    <th>File</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in requests %}
+                <tr>
+                    <td>{{ item.role_digital_id }}</td>
+                    <td><span class="badge status-{{ item.status }}">{{ item.status|title }}</span></td>
+                    <td>{{ item.created_at }}</td>
+                    <td>
+                        {% if item.status == 'approved' %}
+                        <a class="btn btn-sm btn-outline-primary"
+                            href="{{ url_for('download_p12', request_id=item.id_request) }}">Download .p12</a>
+                        {% else %}
+                        <span class="text-muted small">Belum tersedia</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" class="text-center text-muted py-4">Belum ada request.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+Flask
+mysql-connector-python
+pyotp
+qrcode
+Pillow
+Werkzeug
+PyMuPDF
+pyHanko
+cryptography
